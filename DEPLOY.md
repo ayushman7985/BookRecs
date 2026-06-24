@@ -173,6 +173,7 @@ fetch("https://bookrecs-api.onrender.com/health").then(r => r.json()).then(conso
 
 | Problem | Fix |
 |---------|-----|
+| `connection refused` to `localhost:5433` | **`DATABASE_URL` is not linked.** Render → `bookrecs-api` → **Environment** → **Add** → **Add from database** → pick `bookrecs-db` → key `DATABASE_URL` → Save → **Manual Deploy** |
 | Empty home / "Could not load books" | Check `BOOKRECS_API_URL` on Vercel; open `/health` on Render |
 | CORS error in browser console | Set `CORS_ORIGINS` on Render to your exact Vercel URL (`https://…`) |
 | Render deploy fails on health check | First boot is slow; check **Logs** for errors; retry deploy |

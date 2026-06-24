@@ -23,12 +23,25 @@ def _normalize_database_url(url: str) -> str:
     return url
 
 
-DATABASE_URL = _normalize_database_url(
-    os.getenv(
-        "DATABASE_URL",
-        "postgresql://bookrecs:bookrecs@localhost:5433/bookrecs",
+def _resolve_database_url() -> str:
+    # Render may expose the linked DB as DATABASE_URL or DATABASE_INTERNAL_URL
+    url = os.getenv("DATABASE_URL") or os.getenv("DATABASE_INTERNAL_URL")
+    if url:
+        return _normalize_database_url(url)
+
+    if os.getenv("RENDER") == "true":
+        raise RuntimeError(
+            "DATABASE_URL is not set on Render. In the bookrecs-api service: "
+            "Environment → Add variable → Link database bookrecs-db → DATABASE_URL, "
+            "then redeploy."
+        )
+
+    return _normalize_database_url(
+        "postgresql://bookrecs:bookrecs@localhost:5433/bookrecs"
     )
-)
+
+
+DATABASE_URL = _resolve_database_url()
 
 JWT_SECRET = os.getenv("JWT_SECRET", "bookrecs-dev-secret-change-in-production")
 JWT_ALGORITHM = "HS256"
