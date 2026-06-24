@@ -244,6 +244,21 @@ python backend/explore_data.py
 | pgAdmin can't connect | Docker pgAdmin: host `db`, port `5432`. Windows pgAdmin: host `localhost`, port `5433` |
 | API can't reach database | Wait for Postgres healthcheck; run `docker compose ps` |
 
+## Deploy to production (Render + Vercel)
+
+Full step-by-step guide: **[DEPLOY.md](DEPLOY.md)**
+
+| Host | Runs |
+|------|------|
+| **Render** | FastAPI backend + PostgreSQL |
+| **Vercel** | Frontend (`frontend/`) |
+
+Quick summary:
+
+1. Render: **New → Blueprint** → connect repo → uses `render.yaml`
+2. Vercel: import repo, set **Root Directory** to `frontend`, add `BOOKRECS_API_URL=https://your-api.onrender.com`
+3. Render: set `CORS_ORIGINS` to your Vercel URL
+
 ## Tech stack
 
 - **Backend:** FastAPI, pandas, scikit-learn, PostgreSQL

@@ -563,10 +563,13 @@
     </div>
   </div>
 
+  <script src="config.js"></script>
   <script>
-    const API = (window.location.protocol === "http:" || window.location.protocol === "https:")
-      ? window.location.origin
-      : "http://127.0.0.1:8080";
+    const API = (window.BOOKRECS_API_URL && window.BOOKRECS_API_URL.length > 0)
+      ? window.BOOKRECS_API_URL
+      : ((window.location.protocol === "http:" || window.location.protocol === "https:")
+          ? window.location.origin
+          : "http://127.0.0.1:8080");
     const PLACEHOLDER_COVER = "data:image/svg+xml," + encodeURIComponent(
       `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="220" viewBox="0 0 160 220">
         <rect width="160" height="220" fill="#e8ebf8"/>

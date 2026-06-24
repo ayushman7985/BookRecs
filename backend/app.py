@@ -7,7 +7,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, EmailStr, Field
 
 from auth_utils import create_access_token, hash_password, verify_password
-from config import PROJECT_ROOT, RATINGS_PATH
+from config import CORS_ORIGINS, PROJECT_ROOT, RATINGS_PATH
 from database import (
     create_user,
     get_user_by_email,
@@ -75,8 +75,8 @@ app = FastAPI(title="Book Recommendation API", version="0.3.1", lifespan=lifespa
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=CORS_ORIGINS,
+    allow_credentials="*" not in CORS_ORIGINS,
     allow_methods=["*"],
     allow_headers=["*"],
 )

@@ -1,8 +1,10 @@
 {
   "name": "bookrecs-frontend",
   "private": true,
-  "description": "Static BookRecs UI. No Node build — npm run dev starts the FastAPI server that serves index.html.",
+  "description": "Static BookRecs UI. Vercel hosts this; Render hosts the API.",
   "scripts": {
-    "dev": "cd ../backend && python -m uvicorn app:app --reload --host 127.0.0.1 --port 8000"
+    "dev": "cd ../backend && python -m uvicorn app:app --reload --host 127.0.0.1 --port 8000",
+    "build": "node scripts/generate-config.mjs",
+    "vercel-build": "node scripts/generate-config.mjs"
   }
 }
