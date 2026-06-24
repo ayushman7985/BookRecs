@@ -1,0 +1,8 @@
+{
+  "name": "bookrecs-frontend",
+  "private": true,
+  "description": "Static BookRecs UI. No Node build — npm run dev starts the FastAPI server that serves index.html.",
+  "scripts": {
+    "dev": "cd ../backend && python -m uvicorn app:app --reload --host 127.0.0.1 --port 8000"
+  }
+}

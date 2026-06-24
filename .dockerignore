@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pkl
+.git/
+.cursor/
+data/kaggle_raw/
+data/bookrecs.db
+.env
